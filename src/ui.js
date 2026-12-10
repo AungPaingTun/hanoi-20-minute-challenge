@@ -402,7 +402,8 @@ document.addEventListener('keydown', (e) => {
     else if ($('drawer').classList.contains('open')) closeDrawer();
     return;
   }
-  if (!$('overlay').hidden || e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const typing = e.target instanceof Element && e.target.closest('input, textarea, select');
+  if (!$('overlay').hidden || typing || e.metaKey || e.ctrlKey || e.altKey) return;
   const i = { 1: 0, 2: 1, 3: 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()];
   if (i !== undefined) pickPeg(i);
 });
