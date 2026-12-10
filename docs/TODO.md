@@ -1,10 +1,10 @@
 # TODO
 
 ## Now
-- Confirm layout D (Game) + answer planning round 2 (auto solve score, hints, undo, levels, lock before start, play again, learning board, tests).
+- Stack class (me) with tests: push, pop, peek, isEmpty, size, toArray.
 
 ## Waiting
-- Finish planning questions (undo, hint, level progression, tests).
+- OK to create a public GitHub repo for GitHub Pages.
 
 ## Next (schedule)
 - 10–11 Dec: Stack + solver (me) + board + moves + error messages

@@ -16,3 +16,17 @@ The design tool suggested a clay, toy-like style with Comic-style fonts, meant f
 
 ## 5. Time picker 5 / 10 / 15 / 20 minutes, 20 is the default (2026-12-10)
 I want players to choose a shorter challenge. The brief requires a 20:00 timer, so 20 min is pre-selected and marked "standard"; other times show "Practice mode". The 05:00 alert only fires when the chosen time is longer than 5 minutes. Time can't change after Start.
+
+## 6. Layout D "Game" is the design (2026-12-10)
+Night-sky arena, ring clock, 3D buttons, stack arrays under each peg, star rating, Ready box with the time picker. Fits one laptop screen; stacks and scrolls on phones. Prototype kept on branch `prototype/layout`.
+
+## 7. Game rules settled in planning round 2 (2026-12-10)
+- Auto Solve: solves from the current position; that puzzle doesn't count (0 stars); its moves are left out of "Total moves"; the summary shows "Auto Solve used: N".
+- Hint: best next move from the current position; counted; doesn't change stars.
+- Undo: unlimited inside the current puzzle; move counter −1 and last log line removed (brief TC-04); no undo after a win.
+- Levels 3/4/5 open any time; switching starts the new level at once, no popup.
+- Board locked until Start; Learn works any time.
+- Time's up summary has "Play again" (fresh challenge).
+- Learning mode plays on its own small 3-disk board in the Learn panel.
+- Code split: `stack.js`, `solver.js`, `game.js` (rules, tested with `node --test`) and `ui.js` (screen). This is the model-view split for the report.
+- Stars: 3 = minimum moves, 2 = up to 1.5× minimum, 1 = more.
