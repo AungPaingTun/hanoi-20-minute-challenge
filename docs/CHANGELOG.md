@@ -9,3 +9,4 @@
 - Built the real game (layout D): Stack, recursive solver, rules, never-pausing timer, board with stack arrays, hint, undo, restart, auto solve, 3/4/5 levels, time picker, learn panel (mini board, call tree, 2ⁿ − 1), win screen with stars, Time's up summary with Play again. 24 tests pass.
 - Live on GitHub Pages: https://aungpaingtun.github.io/hanoi-20-minute-challenge/
 - Fixed while testing: Auto Solve message stayed after the win; learn mini board disks too thin; auto-focus on Peg A after Start looked like a selection (removed).
+- Fixed on the live site: keyboard handler crashed when a key event had no element target. Final check on the live link: perfect 3-disk solve by mouse, 3 stars, no console errors.
