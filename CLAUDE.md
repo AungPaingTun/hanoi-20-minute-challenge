@@ -6,11 +6,15 @@ Read the brief with `/mobilebasic` at the end of the URL; the normal Docs view h
 
 ## Stack
 - Plain HTML + CSS + JavaScript. No framework, no build step, no npm dependencies.
-- Hosted on GitHub Pages (static files only).
-- Fonts: Lexend (headings) + Source Sans 3 (body) from Google Fonts.
+- Hosted on GitHub Pages (static files only), from `main`, folder `/`.
+- Live: https://aungpaingtun.github.io/hanoi-20-minute-challenge/
+- Repo: https://github.com/AungPaingTun/hanoi-20-minute-challenge (public)
+- Fonts: Fredoka (headings) + Nunito (body) from Google Fonts. Dark "game" theme (layout D).
+- Code: `src/stack.js`, `solver.js`, `game.js`, `timer.js` = rules (tested); `ui.js`, `learn.js` = screen.
 
 ## Commands
-- Run: open `index.html` in Chrome (or `python3 -m http.server 8000` and visit http://localhost:8000 when ES modules need a server).
+- Run: `python3 -m http.server 8000`, then http://localhost:8000 (modules don't load from file://).
+- Deploy: push to `main`; GitHub Pages rebuilds in about a minute.
 - Tests: `node --test tests/` (built-in Node test runner, no install).
 - Prototype: open `prototype/layout-prototype.html` (only on the `prototype/layout` branch).
 

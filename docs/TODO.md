@@ -1,17 +1,14 @@
 # TODO
 
 ## Now
-- Stack class (me) with tests: push, pop, peek, isEmpty, size, toArray.
+- Check the live site on my own laptop + phone; tell Claude anything that looks off.
+- Study `src/stack.js` and `src/solver.js` (I explain them in the video).
 
 ## Waiting
-- OK to create a public GitHub repo for GitHub Pages.
+- Nothing.
 
 ## Next (schedule)
-- 10–11 Dec: Stack + solver (me) + board + moves + error messages
-- 12 Dec: timer (20:00, 05:00 and 01:00 alerts, time's up, summary)
-- 13 Dec: Hint / Undo / Restart / levels / history / win screen
-- 14 Dec: learning mode + notes + responsive layout
-- 15 Dec: deploy to GitHub Pages + run test table + fix bugs
+- 11–15 Dec: polish + fix anything found; code review; test table on the live site
 - 16–17 Dec: report
 - 18 Dec: video
 - 19 Dec: buffer + submit
