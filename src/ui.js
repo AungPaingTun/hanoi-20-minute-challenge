@@ -20,6 +20,17 @@ const ICONS = {
 const ico = (n) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 const TIMES = [5, 10, 15, 20];   // minutes; 20 is the standard challenge
+
+// ---- PROTOTYPE: three versions on this page, ?variant=A|B|C ----
+const VARIANTS = { A: 'Dark · 20 min only', B: 'Light projector · practice behind a link', C: 'Light/dark toggle · practice small' };
+let variant = new URLSearchParams(location.search).get('variant');
+if (!VARIANTS[variant]) variant = 'A';
+let theme = variant === 'A' ? 'dark' : 'light';
+let showPractice = false; // B: the "practice with less time" link opens the short times
+function applyVariant() {
+  document.body.classList.toggle('light', theme === 'light');
+  document.getElementById('pv-label').textContent = variant + ' · ' + VARIANTS[variant];
+}
 const AUTO_SPEED = 600;          // ms between Auto Solve moves
 
 let game = new Game(3);
@@ -36,6 +47,7 @@ const ui = {
   alert: null,         // timer alert { kind, text }
   msgTimeout: null,
   alertTimeout: null,
+  rejected: [],        // PROTOTYPE fix 1: illegal attempts in this puzzle (brief TC-02 "invalid move log")
 };
 const learn = mountLearn($('panel-learn'));
 
@@ -62,7 +74,7 @@ const REASON = {
 function renderChips() {
   const s = game.stats;
   $('chips').innerHTML = [
-    ['Moves', game.moves], ['Best possible', game.minMoves], ['Hints', s.hints], ['Solved', s.solved],
+    ['Moves', game.moves], ['Minimum (2ⁿ−1)', game.minMoves], ['Hints', s.hints], ['Solved', s.solved],
   ].map(([k, v]) => `<div class="chip"><small>${k}</small><b>${v}</b></div>`).join('');
 }
 
@@ -118,16 +130,36 @@ function renderLog() {
     : `<span>${ui.started ? 'Click a peg to pick up its top disk, then click where it goes. Keys 1, 2, 3 work too.' : 'Pick a time and press Start.'}</span>`;
   $('panel-history').innerHTML = `<h2>Move history (${game.disks} disks)</h2>` + (h.length
     ? `<ol class="hist">${h.map((m, i) => `<li class="${m.auto ? 'auto' : ''}">${moveText(m, i)}</li>`).join('')}</ol>`
-    : '<p class="empty">No moves yet in this puzzle.</p>');
+    : '<p class="empty">No moves yet in this puzzle.</p>') +
+    `<h2>Rejected moves (${ui.rejected.length}, not counted)</h2>` + (ui.rejected.length
+    ? `<ol class="hist rejlist">${ui.rejected.map((x) => `<li class="rej">After move ${x.after}: ${x.text}</li>`).join('')}</ol>`
+    : '<p class="empty">No rejected moves in this puzzle.</p>');
 }
 
 function renderReady() {
   $('ready').hidden = ui.started;
   if (ui.started) return;
   const label = '<span id="picker-label">Challenge time</span>';
-  $('picker').innerHTML = label + TIMES.map((m) => `
-    <button class="pt" type="button" data-mins="${m}" aria-pressed="${ui.total === m * 60}">${m} min${m === 20 ? '<small>standard</small>' : ''}</button>`).join('');
-  $('btn-start').innerHTML = `${ico('play')}Start ${format(ui.total)}`;
+  const pt = (m, cls = '') => `<button class="pt ${cls}" type="button" data-mins="${m}" aria-pressed="${ui.total === m * 60}">${m} min${m === 20 ? '<small>standard</small>' : ''}</button>`;
+  if (variant === 'A') {          // 20:00 only, as the brief says
+    ui.total = 20 * 60;
+    $('picker').innerHTML = '';
+    $('picker').hidden = true;
+  } else if (variant === 'B') {   // 20:00 first; shorter times only after "Practice with less time"
+    $('picker').hidden = !showPractice;
+    $('picker').innerHTML = showPractice ? label + TIMES.map((m) => pt(m)).join('') : '';
+    if (!showPractice) ui.total = 20 * 60;
+  } else {                        // C: 20 big, the rest small
+    $('picker').hidden = false;
+    $('picker').innerHTML = label + pt(20) + TIMES.filter((m) => m !== 20).map((m) => pt(m, 'small')).join('');
+  }
+  const startText = ui.total === 20 * 60 ? 'Start Challenge (20:00)' : `Start practice (${format(ui.total)})`;
+  $('btn-start').innerHTML = `${ico('play')}${startText}`;
+  let link = document.getElementById('practice-link');
+  if (variant === 'B') {
+    if (!link) { link = document.createElement('button'); link.id = 'practice-link'; link.type = 'button'; link.className = 'practice-link'; $('btn-start').after(link); link.onclick = () => { showPractice = !showPractice; if (!showPractice) ui.total = 20 * 60; renderReady(); }; }
+    link.textContent = showPractice ? 'Back to the 20-minute challenge' : 'Practice with less time';
+  } else if (link) link.remove();
 }
 
 function renderClock(left = ui.timer ? ui.timer.remaining() : ui.total) {
@@ -168,9 +200,11 @@ function shake() {
 }
 
 /* ---------------- game actions ---------------- */
+function reject(text) { ui.rejected.push({ after: game.moves, text }); renderLog(); }
 function afterMove(r, from, to, before) {
   if (!r.ok) {
     ui.selected = null;
+    if (r.reason !== 'same-peg' && r.reason !== 'won') reject(`Disk ${r.disk} onto Disk ${r.onto} (Peg ${N[from]} to Peg ${N[to]}): a larger disk can't sit on a smaller one`);
     say('err', REASON[r.reason](from, r));
     shake();
     renderBoard();
@@ -194,6 +228,7 @@ function pickPeg(i) {
   ui.hintMove = null;
   if (ui.selected === null) {
     if (game.pegs[i].isEmpty()) {
+      reject(`Peg ${N[i]} picked as source: it has no disks`);
       say('err', REASON.empty(i));
       shake();
       renderBoard();
@@ -233,6 +268,7 @@ function newPuzzle(disks, note) {
   stopSolve();
   closeModal();
   game.newPuzzle(disks);
+  ui.rejected = [];
   ui.selected = null;
   ui.hintMove = null;
   ui.lastOp = '';
@@ -311,7 +347,7 @@ function timeUp() {
 function playAgain() {
   ui.timer?.stop();
   game = new Game(3);
-  Object.assign(ui, { timer: null, started: false, over: false, selected: null, hintMove: null, lastOp: '', msg: null, alert: null });
+  Object.assign(ui, { rejected: [], timer: null, started: false, over: false, selected: null, hintMove: null, lastOp: '', msg: null, alert: null });
   learn.unlock();
   closeModal();
   renderToasts();
@@ -407,5 +443,36 @@ document.addEventListener('keydown', (e) => {
   const i = { 1: 0, 2: 1, 3: 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()];
   if (i !== undefined) pickPeg(i);
 });
+
+// ---- PROTOTYPE switcher and C's light/dark button ----
+function drawThemeButton() {
+  let b = document.getElementById('themebtn');
+  if (variant !== 'C') { b?.remove(); return; }
+  if (!b) {
+    b = document.createElement('button'); b.id = 'themebtn'; b.type = 'button'; b.className = 'themebtn';
+    $('chips').after(b);
+    b.onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; applyVariant(); drawThemeButton(); };
+  }
+  const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  const moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${theme === 'light' ? moon : sun}</svg>`;
+  b.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+}
+function goVariant(step) {
+  const keys = Object.keys(VARIANTS);
+  variant = keys[(keys.indexOf(variant) + step + keys.length) % keys.length];
+  theme = variant === 'A' ? 'dark' : 'light';
+  showPractice = false;
+  const u = new URL(location.href); u.searchParams.set('variant', variant); history.replaceState(null, '', u);
+  applyVariant(); drawThemeButton(); renderAll();
+}
+$('pv-prev').onclick = () => goVariant(-1);
+$('pv-next').onclick = () => goVariant(1);
+document.addEventListener('keydown', (e) => {
+  if (e.target instanceof Element && e.target.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowLeft') goVariant(-1);
+  if (e.key === 'ArrowRight') goVariant(1);
+});
+applyVariant(); drawThemeButton();
 
 renderAll();

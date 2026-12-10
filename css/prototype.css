@@ -1,0 +1,63 @@
+/* PROTOTYPE (branch prototype/fixes), throw away after a variant is picked.
+   Question: after the brief-gap fixes, dark, light (projector) or both? And what happens to 5/10/15-minute practice?
+   ?variant=A dark, no practice times | B light projector, practice behind a link | C toggle light/dark, practice kept small */
+
+/* ---- fixes shared by every variant ---- */
+.chip small { font-size: 14px; letter-spacing: .5px; }
+.chip b { font-size: 22px; }
+.face small { font-size: 14px; }
+.arr { font-size: 16px !important; }
+.lastop { font-size: 16px !important; }
+.log { font-size: 16px; }
+.drawer-head { position: sticky; top: -16px; z-index: 2; margin: -16px -18px 14px; padding: 16px 18px 12px; background: var(--panel); }
+.hist li.rej { color: var(--err); background: var(--err-bg); border-radius: 6px; }
+.rejlist { margin-top: 10px; }
+.practice-link { margin-top: 10px; background: none; border: 0; color: var(--muted); text-decoration: underline; min-height: 44px; font-weight: 700; }
+.pt.small { min-width: 64px; min-height: 44px; font-size: 15px; opacity: .85; }
+.themebtn { width: 48px; height: 48px; border-radius: 14px; border: 0; background: var(--panel-2); display: grid; place-items: center; }
+
+/* ---- prototype switcher (not part of the design) ---- */
+#proto { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 99; display: flex; align-items: center; gap: 4px;
+  background: #ff2d75; color: #fff; border-radius: 999px; padding: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.35); font: 700 13px system-ui; }
+#proto button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; font-size: 18px; }
+#proto span { padding: 0 10px; white-space: nowrap; }
+
+/* ---- light "projector" theme: white page, dark text, same disk colours ---- */
+body.light {
+  --bg-1: #F8FAFC; --bg-2: #1E1B4B; --bg-3: #EEF2FF;
+  --panel: #FFFFFF; --panel-2: #E0E7FF;
+  --text: #111827; --muted: #4B5563; --soft: #374151;
+  --gold-1: #B45309; --mint-text: #065F46;
+  background: #F4F5F9;
+}
+body.light::before { display: none; }
+body.light .logo span { background: none; color: #1E1B4B; -webkit-text-fill-color: #1E1B4B; }
+body.light .chip { background: #fff; border-color: #D1D5DB; }
+body.light .clock { --ring-track: #E5E7EB; }
+body.light .clock { background: conic-gradient(var(--ring) calc(var(--p) * 1turn), #E5E7EB 0) !important; }
+body.light .face { background: #fff; }
+body.light .lvl { background: #E0E7FF; color: #1E1B4B; box-shadow: 0 5px 0 #A5B4FC; }
+body.light .lvl[aria-pressed="true"] { background: var(--gold-2); color: #1E1B4B; box-shadow: 0 5px 0 var(--gold-3); }
+body.light .arena { background: #fff; border-color: #E5E7EB; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+body.light .peg:not(:disabled):hover { background: #F3F4F6; border-color: #D1D5DB; }
+body.light .peg.sel { background: #FEF3C7; }
+body.light .arr, body.light .lastop { background: #F3F4F6 !important; color: #065F46 !important; }
+body.light .peglabel b { color: #111827; }
+body.light .readybox { background: #fff; border-color: #E5E7EB; box-shadow: 0 20px 50px rgba(0,0,0,.15); }
+body.light .readybox h2 { color: #B45309; }
+body.light .pt { background: #fff; border-color: #D1D5DB; color: #111827; }
+body.light .pt[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: #064E3B; }
+body.light .log span { background: #fff; border: 1px solid #E5E7EB; }
+body.light .log button { color: #B45309; }
+body.light .drawer { background: #fff; border-left-color: #E5E7EB; }
+body.light .drawer-head { background: #fff; }
+body.light .tab, body.light .btn { background: #E0E7FF; border-color: #A5B4FC; color: #1E1B4B; }
+body.light .btn.primary { background: #7C3AED; border-color: #7C3AED; color: #fff; }
+body.light .tab[aria-selected="true"] { background: var(--gold-2); border-color: var(--gold-2); color: #1E1B4B; }
+body.light .note { background: #F5F3FF; }
+body.light .mini, body.light .tree { background: #F3F4F6; color: #065F46; }
+body.light .steps li.done, body.light .hist li.auto { color: #6B7280; }
+body.light .hist li { border-bottom-color: #E5E7EB; }
+body.light .themebtn { background: #E0E7FF; color: #1E1B4B; }
+.left #themebtn { align-self: flex-start; }
+body.light .ready { background: rgba(244,245,249,.72) !important; }
