@@ -8,6 +8,6 @@
 - Video must be 8:00–10:00. **Why:** penalty outside that range.
 
 ## Mine
-- I write `Stack` and the recursive solver myself; Claude guides. Claude builds the rest one feature at a time and explains each file. **Why:** I must explain the code in the video (10 marks).
+- Claude writes the code (Decision 8). I must study `stack.js` and `solver.js` before the video. **Why:** I explain them in the code walkthrough (10 marks).
 - Click-to-select only, no drag-and-drop. **Why:** the brief allows either; click works the same on phone and laptop.
 - Numbers on disks too, not colour alone. **Why:** colour-blind students and washed-out projectors.

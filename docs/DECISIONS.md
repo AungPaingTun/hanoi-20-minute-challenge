@@ -30,3 +30,6 @@ Night-sky arena, ring clock, 3D buttons, stack arrays under each peg, star ratin
 - Learning mode plays on its own small 3-disk board in the Learn panel.
 - Code split: `stack.js`, `solver.js`, `game.js` (rules, tested with `node --test`) and `ui.js` (screen). This is the model-view split for the report.
 - Stars: 3 = minimum moves, 2 = up to 1.5× minimum, 1 = more.
+
+## 8. Claude writes all the code, including Stack and solver (2026-12-10)
+Replaces Decision 3. I want the live version first so everyone can see it. Risk: the video's 3-minute code walkthrough and rubric item 6 (10 marks) need me to explain stacks and recursion. So stack.js and solver.js stay short with comments, and I study them before recording.
