@@ -1,7 +1,7 @@
 # TODO
 
 ## Now
-- Pick a layout from the prototype (A Stage / B Dashboard / C Lesson).
+- Confirm layout D (Game) + answer planning round 2 (auto solve score, hints, undo, levels, lock before start, play again, learning board, tests).
 
 ## Waiting
 - Finish planning questions (undo, hint, level progression, tests).
