@@ -22,6 +22,7 @@ export class Game {
     for (let d = disks; d >= 1; d--) this.pegs[0].push(d); // biggest at the bottom
     this.moves = 0;
     this.history = [];   // { disk, from, to, auto }
+    this.rejected = [];  // illegal attempts in this puzzle, never counted (brief TC-02)
     this.won = false;
     this.autoUsed = false;
   }
@@ -45,17 +46,27 @@ export class Game {
     return null;
   }
 
-  // Try a move. Invalid moves change nothing and are not counted.
+  // Picking an empty peg as the source: rejected before a target is chosen.
+  rejectSource(peg) {
+    this.rejected.push({ after: this.moves, reason: 'empty', from: peg, to: null, disk: null, onto: null });
+  }
+
+  // Try a move. Invalid moves change nothing and are not counted, but they are logged in `rejected`
+  // (except picking the same peg twice or moving after the win, which are not attempts).
   // Returns { ok: true, disk, won } or { ok: false, reason, disk, onto }.
   move(from, to, auto = false) {
     const reason = this.check(from, to);
     if (reason) {
-      return {
+      const r = {
         ok: false,
         reason,
         disk: this.pegs[from].isEmpty() ? null : this.pegs[from].peek(),
         onto: this.pegs[to].isEmpty() ? null : this.pegs[to].peek(),
       };
+      if (reason === 'empty' || reason === 'bigger-on-smaller') {
+        this.rejected.push({ after: this.moves, reason, from, to, disk: r.disk, onto: r.onto });
+      }
+      return r;
     }
     const disk = this.pegs[from].pop();
     this.pegs[to].push(disk);

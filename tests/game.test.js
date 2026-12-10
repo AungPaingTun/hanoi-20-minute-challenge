@@ -74,3 +74,18 @@ test('stats carry over to the next puzzle', () => {
   assert.equal(g.moves, 0);
   assert.equal(g.stats.totalMoves, 1);
 });
+
+test('TC-02: rejected moves are logged (not counted) and cleared by a new puzzle', () => {
+  const g = new Game(3);
+  g.rejectSource(1);  // click empty Peg B as the source
+  g.move(0, 2);       // disk 1 to C (valid)
+  g.move(0, 2);       // disk 2 onto disk 1 (rejected)
+  g.move(0, 0);       // same peg: not an attempt, not logged
+  assert.equal(g.moves, 1);
+  assert.deepEqual(g.rejected, [
+    { after: 0, reason: 'empty', from: 1, to: null, disk: null, onto: null },
+    { after: 1, reason: 'bigger-on-smaller', from: 0, to: 2, disk: 2, onto: 1 },
+  ]);
+  g.newPuzzle(4);
+  assert.deepEqual(g.rejected, []);
+});

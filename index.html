@@ -10,6 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>
+  // Light (default, best on projectors) or dark, set before the page draws so it never flashes. Saved on this device.
+  try { if (localStorage.getItem('theme') !== 'dark') document.documentElement.classList.add('light'); }
+  catch { document.documentElement.classList.add('light'); }
+</script>
 </head>
 <body>
 <div class="app">
@@ -22,6 +27,7 @@
       <div class="face"><span class="time" id="time">20:00</span><small>time left</small></div>
     </div>
     <div class="levels" id="levels" role="group" aria-label="Number of disks"></div>
+    <button class="themebtn" id="btn-theme" type="button"></button>
   </header>
 
   <main class="arena" id="arena">

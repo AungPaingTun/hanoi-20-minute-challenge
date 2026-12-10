@@ -33,3 +33,13 @@ Night-sky arena, ring clock, 3D buttons, stack arrays under each peg, star ratin
 
 ## 8. Claude writes all the code, including Stack and solver (2026-12-10)
 Replaces Decision 3. I want the live version first so everyone can see it. Risk: the video's 3-minute code walkthrough and rubric item 6 (10 marks) need me to explain stacks and recursion. So stack.js and solver.js stay short with comments, and I study them before recording.
+
+## 9. Light theme by default, dark on a button; fonts stay Fredoka + Nunito (2026-12-10)
+Replaces Decision 4. The game starts light (white board, dark text, same disk colours) because dark backgrounds wash out on classroom projectors, which the brief names. A sun/moon button (top right; on phones at the end of the 3/4/5 row) switches to the night-sky dark theme and is saved on this device. Fonts stay Fredoka + Nunito from layout D (Decision 6), not Lexend. Picked from prototype `prototype/fixes` (A dark only, B light + hidden practice, C light/dark + practice on one screen, D mix): I picked C because one screen and one click is friendlier than D's extra "practice" step.
+
+## 10. Brief-gap fixes from the 2026-12-10 review (2026-12-10)
+- Rejected attempts are logged in `Game.rejected` (empty source, larger on smaller) and shown in History as "Rejected moves (N, not counted)". Brief TC-02 expects an invalid move log. Picking the same peg twice and clicks after a win are not attempts.
+- Start button says "Start Challenge (20:00)"; a shorter time says "Start practice (05:00)". 20 min is first and big; 5/10/15 are small practice buttons (Decision 5 stays).
+- The minimum chip says "Minimum (2ⁿ−1)".
+- Bigger text on PC for projectors (chips, clock label, stack arrays, stack-operation line, move log); phones keep the smaller stack arrays so 5 disks fit.
+- The Learn/History top bar stays visible while the panel scrolls.

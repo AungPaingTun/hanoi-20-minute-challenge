@@ -5,7 +5,7 @@ An educational web game for Data Structures & Algorithms: solve the Tower of Han
 **Play it:** https://aungpaingtun.github.io/hanoi-20-minute-challenge/
 
 ## How to play
-1. Pick a challenge time (20 minutes is the standard challenge) and press **Start**.
+1. Press **Start Challenge** (20 minutes is the standard; 5, 10 and 15 minutes are practice). The page starts light for classroom projectors; the sun/moon button top right switches to dark.
 2. Click a peg to pick up its top disk, then click the peg where it should go. Keys **1, 2, 3** work too.
 3. Move every disk from **Peg A** to **Peg C**. A larger disk can never sit on a smaller one.
 4. Finish early? Move on to 4 or 5 disks. The clock keeps running until 00:00.

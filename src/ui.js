@@ -14,6 +14,8 @@ const ICONS = {
   restart: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   wand: '<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>',
   stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',
   star: '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" fill="currentColor"/>',
 };
@@ -57,12 +59,19 @@ const REASON = {
   won: () => 'This puzzle is solved. Restart or pick a level.',
   'same-peg': () => 'Pick a different peg.',
 };
+// One line per rejected attempt, for the History panel.
+function rejectedText(x) {
+  const what = x.reason === 'empty'
+    ? `Peg ${N[x.from]} picked as source: it has no disks`
+    : `Disk ${x.disk} onto Disk ${x.onto} (Peg ${N[x.from]} to Peg ${N[x.to]}): a larger disk can't sit on a smaller one`;
+  return `After move ${x.after}: ${what}`;
+}
 
 /* ---------------- drawing ---------------- */
 function renderChips() {
   const s = game.stats;
   $('chips').innerHTML = [
-    ['Moves', game.moves], ['Best possible', game.minMoves], ['Hints', s.hints], ['Solved', s.solved],
+    ['Moves', game.moves], ['Minimum (2ⁿ−1)', game.minMoves], ['Hints', s.hints], ['Solved', s.solved],
   ].map(([k, v]) => `<div class="chip"><small>${k}</small><b>${v}</b></div>`).join('');
 }
 
@@ -115,19 +124,23 @@ function renderLog() {
   $('log').innerHTML = h.length
     ? h.slice(-3).map((m, k) => `<span>${moveText(m, h.length - Math.min(3, h.length) + k)}</span>`).join('') +
       `<button type="button" data-act="history">All ${h.length} moves</button>`
-    : `<span>${ui.started ? 'Click a peg to pick up its top disk, then click where it goes. Keys 1, 2, 3 work too.' : 'Pick a time and press Start.'}</span>`;
+    : `<span>${ui.started ? 'Click a peg to pick up its top disk, then click where it goes. Keys 1, 2, 3 work too.' : 'Pick a time and press Start Challenge.'}</span>`;
   $('panel-history').innerHTML = `<h2>Move history (${game.disks} disks)</h2>` + (h.length
     ? `<ol class="hist">${h.map((m, i) => `<li class="${m.auto ? 'auto' : ''}">${moveText(m, i)}</li>`).join('')}</ol>`
-    : '<p class="empty">No moves yet in this puzzle.</p>');
+    : '<p class="empty">No moves yet in this puzzle.</p>') +
+    `<h2>Rejected moves (${game.rejected.length}, not counted)</h2>` + (game.rejected.length
+    ? `<ol class="hist rejlist">${game.rejected.map((x) => `<li class="rej">${rejectedText(x)}</li>`).join('')}</ol>`
+    : '<p class="empty">No rejected moves in this puzzle.</p>');
 }
 
 function renderReady() {
   $('ready').hidden = ui.started;
   if (ui.started) return;
+  // 20 minutes first and big (the challenge); shorter times are small "practice" buttons. One screen, one click.
   const label = '<span id="picker-label">Challenge time</span>';
-  $('picker').innerHTML = label + TIMES.map((m) => `
-    <button class="pt" type="button" data-mins="${m}" aria-pressed="${ui.total === m * 60}">${m} min${m === 20 ? '<small>standard</small>' : ''}</button>`).join('');
-  $('btn-start').innerHTML = `${ico('play')}Start ${format(ui.total)}`;
+  const pt = (m) => `<button class="pt ${m === 20 ? '' : 'small'}" type="button" data-mins="${m}" aria-pressed="${ui.total === m * 60}">${m} min${m === 20 ? '<small>standard</small>' : ''}</button>`;
+  $('picker').innerHTML = label + [20, ...TIMES.filter((m) => m !== 20)].map(pt).join('');
+  $('btn-start').innerHTML = `${ico('play')}${ui.total === 20 * 60 ? 'Start Challenge (20:00)' : `Start practice (${format(ui.total)})`}`;
 }
 
 function renderClock(left = ui.timer ? ui.timer.remaining() : ui.total) {
@@ -174,6 +187,7 @@ function afterMove(r, from, to, before) {
     say('err', REASON[r.reason](from, r));
     shake();
     renderBoard();
+    renderLog(); // the History panel lists rejected attempts
     return;
   }
   ui.selected = null;
@@ -194,9 +208,11 @@ function pickPeg(i) {
   ui.hintMove = null;
   if (ui.selected === null) {
     if (game.pegs[i].isEmpty()) {
+      game.rejectSource(i);
       say('err', REASON.empty(i));
       shake();
       renderBoard();
+      renderLog();
       return;
     }
     ui.selected = i;
@@ -407,5 +423,18 @@ document.addEventListener('keydown', (e) => {
   const i = { 1: 0, 2: 1, 3: 2, a: 0, b: 1, c: 2 }[e.key.toLowerCase()];
   if (i !== undefined) pickPeg(i);
 });
+
+// Light / dark. The <head> script already picked one before the page drew.
+function drawTheme() {
+  const light = document.documentElement.classList.contains('light');
+  $('btn-theme').innerHTML = ico(light ? 'moon' : 'sun');
+  $('btn-theme').setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+}
+$('btn-theme').addEventListener('click', () => {
+  const light = document.documentElement.classList.toggle('light');
+  try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch {}
+  drawTheme();
+});
+drawTheme();
 
 renderAll();

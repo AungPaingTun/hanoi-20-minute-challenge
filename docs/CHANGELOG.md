@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-10
+- Review against the brief (with Claude): game strong; gaps = no invalid-move log (TC-02), "Start 20:00" not "Start Challenge", "Best possible" not "Minimum 2ⁿ−1", small text for projectors, Learn top bar scrolled away, dark theme on projectors. Writing check (/avoid-ai-writing): clean.
+- Prototype `prototype/fixes`: 4 versions (A dark only, B light + practice link, C light/dark + practice on one screen, D mix). Picked C (Decision 9).
+- Built into main: rejected-move log in `Game` + History (Decision 10), Start Challenge label, Minimum (2ⁿ−1) chip, bigger projector text, sticky drawer top bar, light theme by default with a sun/moon button. 25 tests pass (new: TC-02 rejected log). Checked in Chrome: light + dark, start, illegal moves, History, Auto Solve win screen, Learn scroll, phone width 375 px; no console errors. Time's up screen not re-checked by hand (unchanged code; covered by the timer tests).
+- Failed tries: the theme button first sat on its own row (looked lonely), then overlapped the clock and the subtitle on phones; now top right on PC and at the end of the 3/4/5 row on phones.
 - Project set up: folder, git, the 5 memory files.
 - Layout prototype with 3 variants (on branch `prototype/layout`).
 - Prototype: added layout D (Game) with Auto Solve, flying disks, star rating, and a 5/10/15/20-minute time picker.

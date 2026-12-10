@@ -2,6 +2,8 @@
 
 ## Now
 - Check the live site on my own laptop + phone; tell Claude anything that looks off.
+- Check the new light theme on a real classroom projector if possible (dark is one tap away).
+- Check UCSI's AI-use rule for this assignment; declare AI help in the report if required.
 - Study `src/stack.js` and `src/solver.js` (I explain them in the video).
 
 ## Waiting
