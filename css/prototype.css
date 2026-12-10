@@ -61,3 +61,8 @@ body.light .hist li { border-bottom-color: #E5E7EB; }
 body.light .themebtn { background: #E0E7FF; color: #1E1B4B; }
 .left #themebtn { align-self: flex-start; }
 body.light .ready { background: rgba(244,245,249,.72) !important; }
+
+/* D: light/dark button in the top-right corner, next to the 3/4/5 level buttons */
+.hud { position: relative; }
+#themebtn.corner { position: absolute; top: 0; right: 0; }
+body.light .hud:has(#themebtn.corner) .levels, .hud:has(#themebtn.corner) .levels { margin-right: 60px; }

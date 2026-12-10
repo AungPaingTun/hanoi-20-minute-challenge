@@ -22,7 +22,7 @@ const ico = (n) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" 
 const TIMES = [5, 10, 15, 20];   // minutes; 20 is the standard challenge
 
 // ---- PROTOTYPE: three versions on this page, ?variant=A|B|C ----
-const VARIANTS = { A: 'Dark · 20 min only', B: 'Light projector · practice behind a link', C: 'Light/dark toggle · practice small' };
+const VARIANTS = { A: 'Dark · 20 min only', B: 'Light projector · practice behind a link', C: 'Light/dark toggle · practice small', D: 'Mix: C toggle (top right) + B practice link' };
 let variant = new URLSearchParams(location.search).get('variant');
 if (!VARIANTS[variant]) variant = 'A';
 let theme = variant === 'A' ? 'dark' : 'light';
@@ -145,7 +145,7 @@ function renderReady() {
     ui.total = 20 * 60;
     $('picker').innerHTML = '';
     $('picker').hidden = true;
-  } else if (variant === 'B') {   // 20:00 first; shorter times only after "Practice with less time"
+  } else if (variant === 'B' || variant === 'D') {   // 20:00 first; shorter times only after "Practice with less time"
     $('picker').hidden = !showPractice;
     $('picker').innerHTML = showPractice ? label + TIMES.map((m) => pt(m)).join('') : '';
     if (!showPractice) ui.total = 20 * 60;
@@ -156,7 +156,7 @@ function renderReady() {
   const startText = ui.total === 20 * 60 ? 'Start Challenge (20:00)' : `Start practice (${format(ui.total)})`;
   $('btn-start').innerHTML = `${ico('play')}${startText}`;
   let link = document.getElementById('practice-link');
-  if (variant === 'B') {
+  if (variant === 'B' || variant === 'D') {
     if (!link) { link = document.createElement('button'); link.id = 'practice-link'; link.type = 'button'; link.className = 'practice-link'; $('btn-start').after(link); link.onclick = () => { showPractice = !showPractice; if (!showPractice) ui.total = 20 * 60; renderReady(); }; }
     link.textContent = showPractice ? 'Back to the 20-minute challenge' : 'Practice with less time';
   } else if (link) link.remove();
@@ -447,10 +447,10 @@ document.addEventListener('keydown', (e) => {
 // ---- PROTOTYPE switcher and C's light/dark button ----
 function drawThemeButton() {
   let b = document.getElementById('themebtn');
-  if (variant !== 'C') { b?.remove(); return; }
+  if (variant !== 'C' && variant !== 'D') { b?.remove(); return; }
   if (!b) {
     b = document.createElement('button'); b.id = 'themebtn'; b.type = 'button'; b.className = 'themebtn';
-    $('chips').after(b);
+    if (variant === 'D') { document.querySelector('.hud').append(b); b.classList.add('corner'); } else $('chips').after(b);
     b.onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; applyVariant(); drawThemeButton(); };
   }
   const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
@@ -464,6 +464,7 @@ function goVariant(step) {
   theme = variant === 'A' ? 'dark' : 'light';
   showPractice = false;
   const u = new URL(location.href); u.searchParams.set('variant', variant); history.replaceState(null, '', u);
+  document.getElementById('themebtn')?.remove();
   applyVariant(); drawThemeButton(); renderAll();
 }
 $('pv-prev').onclick = () => goVariant(-1);
