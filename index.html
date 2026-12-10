@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower of Hanoi: The 20-Minute Challenge!</title>
+<meta name="description" content="Tower of Hanoi puzzle game with a 20-minute challenge timer and a step-by-step mode that teaches stacks and recursion.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='14' y='4' width='4' height='22' rx='2' fill='%23F59E0B'/%3E%3Crect x='9' y='10' width='14' height='5' rx='2.5' fill='%2316A34A'/%3E%3Crect x='6' y='16' width='20' height='5' rx='2.5' fill='%237C3AED'/%3E%3Crect x='3' y='22' width='26' height='5' rx='2.5' fill='%23DC2626'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div class="left">
+      <h1 class="logo"><span>Tower of Hanoi</span><small>The 20-Minute Challenge!</small></h1>
+      <div class="chips" id="chips" aria-label="Score"></div>
+    </div>
+    <div class="clock" id="clock" role="timer" aria-label="Time left">
+      <div class="face"><span class="time" id="time">20:00</span><small>time left</small></div>
+    </div>
+    <div class="levels" id="levels" role="group" aria-label="Number of disks"></div>
+  </header>
+
+  <main class="arena" id="arena">
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <div class="board" id="board" role="group" aria-label="Tower of Hanoi board"></div>
+    <p class="lastop" id="lastop" aria-label="Last stack operation"></p>
+
+    <div class="ready" id="ready">
+      <div class="readybox">
+        <h2>Ready?</h2>
+        <p>Move every disk from Peg A to Peg C. Once you start, the clock never stops.</p>
+        <div class="picker" id="picker" role="group" aria-labelledby="picker-label">
+          <span id="picker-label">Challenge time</span>
+        </div>
+        <button class="g go big" id="btn-start" type="button"></button>
+      </div>
+    </div>
+  </main>
+
+  <div class="controls">
+    <p class="practice" id="practice" hidden></p>
+    <nav class="pad" aria-label="Game controls">
+      <button class="g yel" id="btn-hint" type="button"></button>
+      <button class="g" id="btn-undo" type="button"></button>
+      <button class="g" id="btn-restart" type="button"></button>
+      <button class="g pur" id="btn-solve" type="button"></button>
+      <button class="g blu" id="btn-learn" type="button" aria-controls="drawer"></button>
+    </nav>
+  </div>
+  <div class="log" id="log" aria-label="Recent moves"></div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Learn and move history" inert>
+  <div class="drawer-head">
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tab-learn" role="tab" type="button">Learn</button>
+      <button class="tab" id="tab-history" role="tab" type="button">History</button>
+    </div>
+    <button class="btn" id="btn-close" type="button">Close</button>
+  </div>
+  <section id="panel-learn" role="tabpanel" aria-labelledby="tab-learn"></section>
+  <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden></section>
+</aside>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+</div>
+
+<noscript><p class="noscript">This game needs JavaScript. Please turn it on and reload.</p></noscript>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
