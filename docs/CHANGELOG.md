@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16
+- Report drafted (with Claude) in the Google Doc "DSA Report - Tower of Hanoi 20-Minute Challenge" and in `report/` (report.html, report.pdf, figures). 5 sections per the brief, 6 figures (architecture + n=3 call tree made with /figure-studio; 4 live-site screenshots), 20-row test table. Body text 2,245 words (2,939 if tables count). 25 tests pass.
+- Checked by hand on the live site for the report: illegal move blocked and not counted; Learn Next and Autoplay while the clock keeps running (TC-05, TC-16); 390 px phone layout fits.
+- Failed tries: a headless-Chrome phone screenshot looked cut off (headless quirk; a real 390 px frame fits). The Time's up summary screenshot was missed (Play again was pressed first), so TC-03 is marked unit-tested only.
+
 ## 2026-12-10
 - Review against the brief (with Claude): game strong; gaps = no invalid-move log (TC-02), "Start 20:00" not "Start Challenge", "Best possible" not "Minimum 2ⁿ−1", small text for projectors, Learn top bar scrolled away, dark theme on projectors. Writing check (/avoid-ai-writing): clean.
 - Prototype `prototype/fixes`: 4 versions (A dark only, B light + practice link, C light/dark + practice on one screen, D mix). Picked C (Decision 9).
