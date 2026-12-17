@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PROTOTYPE: Learn always visible</title>
+<style>body{margin:0;padding:20px;font:16px/1.5 system-ui;background:#eee;color:#111}h1{margin:0 0 4px;font-size:22px}p{margin:0 0 14px;color:#444}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 2px 8px #0002}
+img{width:100%;border:1px solid #ddd;border-radius:6px}h2{margin:0 0 6px;font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+td{border-top:1px solid #eee;padding:4px 6px;vertical-align:top}td:first-child{font-weight:600;width:22%}</style></head><body>
+<h1>Buttons on the left + Learn open from the start</h1><p>Laptop screen (1440 x 900), page just loaded. Live: http://localhost:8766/?opt=A (B, C); arrow keys switch.</p>
+<div class="grid">
+<div class="card"><h2>A. Learn docked right</h2><img src="learn/A.jpg"><table>
+<tr><td>Layout</td><td>3 columns: buttons | board | Learn panel</td></tr>
+<tr><td>Pros</td><td>Learn is big and always beside the game; nothing covers the board; Close gives the board the space back</td></tr>
+<tr><td>Cons</td><td>Board is narrower (5 disks get tighter); score boxes wrap to 2 lines</td></tr></table></div>
+<div class="card"><h2>B. Drawer opens by itself</h2><img src="learn/B.jpg"><table>
+<tr><td>Layout</td><td>Same as now, but Learn slides in on load and the Learn button is yellow</td></tr>
+<tr><td>Pros</td><td>Smallest change; board keeps full size once closed</td></tr>
+<tr><td>Cons</td><td>Covers the Ready box and Peg C, so the player must close it first; lecturer may just close it</td></tr></table></div>
+<div class="card"><h2>C. Learn in the left sidebar</h2><img src="learn/C.jpg"><table>
+<tr><td>Layout</td><td>Left sidebar: buttons in 2 columns, Learn panel under them. Board on the right</td></tr>
+<tr><td>Pros</td><td>One "control + learn" side, board stays wide; Learn is next to the buttons that relate to it</td></tr>
+<tr><td>Cons</td><td>Learn panel is short, so the steps list and call tree need scrolling</td></tr></table></div>
+</div></body></html>

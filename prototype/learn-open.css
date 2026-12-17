@@ -1,0 +1,26 @@
+/* PROTOTYPE ONLY (branch prototype/learn-open): ?opt=A|B|C. Buttons on the left in all three. */
+@media (min-width: 900px) and (min-height: 560px) {
+  /* all: buttons column on the LEFT of the board */
+  html[data-opt] .app { grid-template-columns: 210px 1fr; grid-template-areas: "hud hud" "controls arena" "log log"; }
+
+  /* A: Learn docked on the right, open from the start (3 columns) */
+  html[data-opt="A"] .app { max-width: none; grid-template-columns: 210px 1fr 400px; grid-template-areas: "hud hud learn" "controls arena learn" "log log learn"; }
+  html[data-opt="A"] .app:not(:has(.drawer.open)) { grid-template-columns: 210px 1fr 0; }
+  html[data-opt="A"] .drawer { grid-area: learn; position: relative; transform: none; width: auto; min-height: 0; box-shadow: 6px 6px 0 var(--shadow); border: 2px solid var(--ink); }
+  html[data-opt="A"] .drawer:not(.open) { display: none; }
+
+  /* C: Learn lives in the left sidebar under the buttons */
+  html[data-opt="C"] .app { max-width: none; grid-template-columns: 400px 1fr; }
+  html[data-opt="C"] .controls { min-height: 0; flex-wrap: nowrap; }
+  html[data-opt="C"] .pad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  html[data-opt="C"] .pad .g { min-height: 46px; }
+  html[data-opt="C"] .drawer { position: relative; transform: none; width: auto; flex: 1; min-height: 0; margin-top: 8px; box-shadow: 4px 4px 0 var(--shadow); border: 2px solid var(--ink); }
+  html[data-opt="C"] .drawer:not(.open) { display: none; }
+}
+/* B: normal slide-in drawer, but it opens by itself when the page loads, and Learn is the highlighted button */
+html[data-opt="B"] #btn-learn { background: var(--hl); color: var(--on-hl); }
+
+.proto-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 999; display: flex; align-items: center; gap: 6px;
+  padding: 6px; border-radius: 999px; background: #FF2E88; color: #fff; font: 700 14px system-ui; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.proto-bar button { border: 0; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.25); color: #fff; font-size: 18px; }
+.proto-bar span { padding: 0 10px; white-space: nowrap; }
