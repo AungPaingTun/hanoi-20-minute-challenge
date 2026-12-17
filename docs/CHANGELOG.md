@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- Merged `learn-always-open` into main: Learn always on screen, title without "//", and the 10 UI fixes are live.
 - UI review fixes (10): demo look for the Learn board, dark focus outline, message strip above the board, plain Hint button, grey dashed locked buttons + "Press Start Challenge" note, level change says the puzzle was reset, Learn step buttons on one row, pegs sized to the disk count + move log under the buttons, plain help tip, bigger small labels. Checked before/after in Chrome (light, dark, 360 px phone, no sideways scroll, no console errors). 25 tests pass.
 - Failed try: the first demo board was 170 px tall and its disks got too thin to read; back to 205 px.
 - Removed the "// " before the title.
