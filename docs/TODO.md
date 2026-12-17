@@ -2,7 +2,6 @@
 
 ## Now
 - Say yes to merge branch `learn-always-open` into main (makes it live).
-- Report: text that mentions the Learn button or the slide-in drawer needs updating (panel is always on screen now).
 - Report: the 4 live-site screenshots show the old look; retake them after the new look is live.
 - Report: fill in Student ID, course code, lecturer, date on the cover page; read it all and change anything that is not in my words.
 - Report: check the Time's up summary by hand (TC-03), then mark TC-03 "Unit + Manual".
