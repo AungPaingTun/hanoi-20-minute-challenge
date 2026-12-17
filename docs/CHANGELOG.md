@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- Removed the "// " before the title.
 - Learn always on screen (Decision 12): buttons moved to the left, Learn / History panel docked on the right (under the game on phones), Learn and Close buttons removed. Prototype of 3 options on branch `prototype/learn-open`. Checked in Chrome: start, 5 disks, History via "All 3 moves", dark mode, 390 px phone; no console errors. 25 tests pass.
 - New look (Decision 11): notebook style in `css/notebook.css` (light = graph paper, dark = blueprint), IBM Plex Mono + Sans fonts, old light-theme block removed from `style.css`. Prototype of 3 looks kept on branch `prototype/look`.
 - Checked in Chrome: start box, playing, hint, Learn panel, Solved popup, dark mode, red low-time clock, 390 px phone. 25 tests pass.

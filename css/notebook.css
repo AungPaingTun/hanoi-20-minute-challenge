@@ -28,7 +28,6 @@ h1, h2, h3, .chip b, .time, .g, .lvl b, .peglabel b, .pt, .disk, .tab, .btn { fo
 
 /* header */
 .logo span { font-size: clamp(24px, 3vw, 38px); background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); letter-spacing: -1px; }
-.logo span::before { content: "// "; color: var(--muted); }
 .logo small { font: 500 clamp(12px, 1.3vw, 16px) "IBM Plex Mono", monospace; color: var(--muted); letter-spacing: 0; text-transform: none; }
 .chip { border-radius: 0; background: var(--card); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
 .chip small { color: var(--muted); }
