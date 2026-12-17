@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- UI review fixes (10): demo look for the Learn board, dark focus outline, message strip above the board, plain Hint button, grey dashed locked buttons + "Press Start Challenge" note, level change says the puzzle was reset, Learn step buttons on one row, pegs sized to the disk count + move log under the buttons, plain help tip, bigger small labels. Checked before/after in Chrome (light, dark, 360 px phone, no sideways scroll, no console errors). 25 tests pass.
+- Failed try: the first demo board was 170 px tall and its disks got too thin to read; back to 205 px.
 - Removed the "// " before the title.
 - Learn always on screen (Decision 12): buttons moved to the left, Learn / History panel docked on the right (under the game on phones), Learn and Close buttons removed. Prototype of 3 options on branch `prototype/learn-open`. Checked in Chrome: start, 5 disks, History via "All 3 moves", dark mode, 390 px phone; no console errors. 25 tests pass.
 - New look (Decision 11): notebook style in `css/notebook.css` (light = graph paper, dark = blueprint), IBM Plex Mono + Sans fonts, old light-theme block removed from `style.css`. Prototype of 3 looks kept on branch `prototype/look`.

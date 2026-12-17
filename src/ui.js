@@ -110,6 +110,8 @@ function renderControls() {
   $('btn-restart').disabled = !live;
   $('btn-solve').disabled = !live || (game.won && !ui.solving);
   $('btn-solve').innerHTML = ui.solving ? `${ico('stop')}Stop` : `${ico('wand')}Auto Solve`;
+  $('locknote').hidden = ui.started && !ui.over;
+  $('locknote').textContent = ui.over ? "Time's up. Use Play again in the summary." : 'Press Start Challenge to use these buttons.';
   const practice = ui.started && ui.total !== 20 * 60;
   $('practice').hidden = !practice;
   $('practice').textContent = practice ? `Practice mode: ${ui.total / 60}-minute timer` : '';
@@ -123,7 +125,7 @@ function renderLog() {
   $('log').innerHTML = h.length
     ? h.slice(-3).map((m, k) => `<span>${moveText(m, h.length - Math.min(3, h.length) + k)}</span>`).join('') +
       `<button type="button" data-act="history">All ${h.length} moves</button>`
-    : `<span>${ui.started ? 'Click a peg to pick up its top disk, then click where it goes. Keys 1, 2, 3 work too.' : 'Pick a time and press Start Challenge.'}</span>`;
+    : `<span class="tip">${ui.started ? 'Click a peg to pick up its top disk, then click where it goes. Keys 1, 2, 3 work too.' : ''}</span>`;
   $('panel-history').innerHTML = `<h2>Move history (${game.disks} disks)</h2>` + (h.length
     ? `<ol class="hist">${h.map((m, i) => `<li class="${m.auto ? 'auto' : ''}">${moveText(m, i)}</li>`).join('')}</ol>`
     : '<p class="empty">No moves yet in this puzzle.</p>') +
@@ -390,7 +392,10 @@ document.addEventListener('click', (e) => {
   const peg = e.target.closest('[data-peg]');
   if (peg) return pickPeg(Number(peg.dataset.peg));
   const lvl = e.target.closest('[data-level]');
-  if (lvl && !ui.over) return newPuzzle(Number(lvl.dataset.level), `${lvl.dataset.level} disks. Minimum ${2 ** lvl.dataset.level - 1} moves.`);
+  if (lvl && !ui.over) {
+    const lost = game.history.length > 0 && !game.won ? ' Your unfinished puzzle was reset.' : '';
+    return newPuzzle(Number(lvl.dataset.level), `${lvl.dataset.level} disks. Minimum ${2 ** lvl.dataset.level - 1} moves.${lost}`);
+  }
   const mins = e.target.closest('[data-mins]');
   if (mins && !ui.started) { ui.total = Number(mins.dataset.mins) * 60; renderReady(); renderClock(); return; }
   const act = e.target.closest('[data-act]');

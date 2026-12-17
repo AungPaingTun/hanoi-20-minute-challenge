@@ -40,7 +40,7 @@ function pegsAt(step) {
 }
 
 function miniBoard(pegs, last) {
-  return `<div class="mini" aria-label="Learning board">${pegs.map((p, i) => `
+  return `<div class="mini" aria-label="Demo board, watch only"><span class="demo-tag" aria-hidden="true">Demo board · watch only</span>${pegs.map((p, i) => `
     <div class="peg ${last && last.to === i ? 'hint' : ''}">
       <div class="tower"><div class="rod"></div>
         <div class="stack">${p.map((d) => `<div class="disk d${d}" style="width:${28 + (68 * d) / 3}%">${d}</div>`).join('')}</div>

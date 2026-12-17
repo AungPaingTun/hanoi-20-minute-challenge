@@ -141,3 +141,53 @@ h1, h2, h3, .chip b, .time, .g, .lvl b, .peglabel b, .pt, .disk, .tab, .btn { fo
   .chip small { font-size: 12px; }
   .chip b { font-size: 18px; }
 }
+
+/* ---------- UI review fixes (2026-12-17) ---------- */
+/* #1 the Learn board must not look like the real game: tinted outline disks, hatched grey area, "Demo" tag */
+.mini { position: relative; padding-top: 34px; background: repeating-linear-gradient(135deg, var(--card-2) 0 8px, var(--card) 8px 16px); border: 2px dashed var(--muted); }
+.demo-tag { position: absolute; top: 6px; left: 8px; padding: 1px 8px; font: 600 13px "IBM Plex Mono", monospace; color: var(--paper); background: var(--muted); }
+.mini .disk { color: var(--ink); text-shadow: none; border-width: 3px; }
+.mini .d1 { background-color: color-mix(in srgb, var(--d1) 22%, var(--card)); border-color: var(--d1); }
+.mini .d2 { background-color: color-mix(in srgb, var(--d2) 22%, var(--card)); border-color: var(--d2); }
+.mini .d3 { background-color: color-mix(in srgb, var(--d3) 22%, var(--card)); border-color: var(--d3); }
+.mini .rod, .mini .base { background: var(--muted); }
+.mini .peg.hint { background: transparent; border: 0; }
+
+/* #2 a focus outline you can see: dark ink on paper, yellow on blueprint */
+html.light :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* #3 messages get their own strip above the board instead of covering it */
+.toasts { position: static; transform: none; width: 100%; min-height: 44px; margin-bottom: 8px; pointer-events: auto; }
+.msg { padding: 6px 12px; box-shadow: none; }
+
+/* #4 Hint is a normal button, not the loudest one (hints count against you) */
+.g.yel { background: var(--card); color: var(--ink); }
+
+/* #5 locked buttons look locked (grey, dashed), with a note saying why */
+.g:disabled { opacity: 1; background: var(--card-2); color: var(--muted); border-style: dashed; border-color: var(--muted); box-shadow: none; }
+.locknote { margin: 4px 0 0; font: 500 14px/1.4 "IBM Plex Sans", sans-serif; color: var(--muted); }
+
+/* #7 Learn panel fits a small laptop: step buttons on one row, shorter demo board, tighter steps list */
+.side .stepbar { gap: 6px; }
+.side .stepbar .btn { padding: 0 10px; font-size: 15px; }
+.side .mini .peg { min-height: 205px; }
+.side .steps { font-size: 15px; }
+.side .steps li { padding: 2px 8px; }
+
+/* #8 shorter pegs for fewer disks: the rod stands about two disks above a full stack */
+.board .rod { top: max(6px, calc(100% - (var(--n) + 2) * 46px)); }
+
+/* #9 the "how to play" tip is plain text, not a box like the move chips */
+.log span.tip { border: 0; background: none; padding: 0; color: var(--muted); }
+
+/* #10 bigger small labels for the back of the room */
+.lvl small { font-size: 14px; }
+.pt small { font-size: 13px; letter-spacing: .5px; }
+
+/* #8 laptop: the move log fills the empty space under the buttons */
+@media (min-width: 900px) and (min-height: 560px) {
+  .app { grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hud hud hud" "controls arena side" "log arena side"; }
+  .log { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
+  .log span { font-size: 14px; }
+  .log button { text-align: left; padding: 0; }
+}
