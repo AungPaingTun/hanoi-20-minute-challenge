@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PROTOTYPE: Hanoi looks side by side</title>
+<style>body{margin:0;padding:20px;font:16px/1.5 system-ui;background:#eee;color:#111}h1{margin:0 0 4px;font-size:22px}p{margin:0 0 16px;color:#444}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 2px 8px #0002}
+.card img{width:100%;border-radius:6px;border:1px solid #ddd}h2{margin:0 0 6px;font-size:18px}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+td{border-top:1px solid #eee;padding:4px 6px;vertical-align:top}td:first-child{font-weight:600;width:28%}.now{opacity:.85}</style></head><body>
+<h1>Tower of Hanoi: 3 new looks vs now</h1><p>Same game, same state (2 moves played, disk 1 selected). Only the look changes. Try them live: http://localhost:8765/?look=A (B, C). Arrow keys switch.</p>
+<div class="grid">
+<div class="card now"><h2>Now (live site)</h2><img src="looks/now.jpg"><table>
+<tr><td>Feel</td><td>Mobile game: purple night sky, glossy 3D buttons, round fonts</td></tr>
+<tr><td>Problem</td><td>The "default game" look many students' versions share</td></tr></table></div>
+<div class="card"><h2>A. Graph-paper notebook</h2><img src="looks/A.jpg"><table>
+<tr><td>Feel</td><td>Exercise book / CS notes: grid paper, ink lines, monospace (IBM Plex)</td></tr>
+<tr><td>Layout</td><td>Buttons move to a column on the right of the board</td></tr>
+<tr><td>Clock</td><td>Boxed digital readout, green bar drains as time runs out</td></tr>
+<tr><td>Pros</td><td>Fits a DSA "data structures" theme; [3] ← top arrays look like code; high contrast on projectors</td></tr>
+<tr><td>Cons</td><td>Hard shadows (neo-brutal) are popular on Dribbble right now; less "game-like"</td></tr></table></div>
+<div class="card"><h2>B. Wooden toy</h2><img src="looks/B.jpg"><table>
+<tr><td>Feel</td><td>The real wooden puzzle: warm paper, wood pegs and base, serif title (Fraunces)</td></tr>
+<tr><td>Layout</td><td>One header row: title, score, 3/4/5, chess-clock timer on the right</td></tr>
+<tr><td>Clock</td><td>Dark brown chess-clock block</td></tr>
+<tr><td>Pros</td><td>Looks like the physical toy, so the puzzle is obvious; calm and readable</td></tr>
+<tr><td>Cons</td><td>Beige can wash out on a weak projector; closest of the three to a "normal" game</td></tr></table></div>
+<div class="card"><h2>C. Swiss poster</h2><img src="looks/C.jpg"><table>
+<tr><td>Feel</td><td>Bold print poster: off-white, black rules, huge timer, yellow highlight (Archivo)</td></tr>
+<tr><td>Layout</td><td>Timer is the biggest thing on screen (top left), title right, flat square disks</td></tr>
+<tr><td>Clock</td><td>Giant 20:00 numerals with a black bar under them</td></tr>
+<tr><td>Pros</td><td>Most different from other students; "20-Minute Challenge" is the hero; readable from the back of a room</td></tr>
+<tr><td>Cons</td><td>Big yellow selected peg is loud; serious, less playful</td></tr></table></div>
+</div></body></html>
