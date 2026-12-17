@@ -55,23 +55,21 @@
       <button class="g" id="btn-undo" type="button"></button>
       <button class="g" id="btn-restart" type="button"></button>
       <button class="g pur" id="btn-solve" type="button"></button>
-      <button class="g blu" id="btn-learn" type="button" aria-controls="drawer"></button>
     </nav>
   </div>
   <div class="log" id="log" aria-label="Recent moves"></div>
+  <aside class="side" id="side" aria-label="Learn and move history">
+    <div class="side-head">
+      <div class="tabs" role="tablist">
+        <button class="tab" id="tab-learn" role="tab" type="button">Learn</button>
+        <button class="tab" id="tab-history" role="tab" type="button">History</button>
+      </div>
+    </div>
+    <section id="panel-learn" role="tabpanel" aria-labelledby="tab-learn"></section>
+    <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden></section>
+  </aside>
 </div>
 
-<aside class="drawer" id="drawer" aria-label="Learn and move history" inert>
-  <div class="drawer-head">
-    <div class="tabs" role="tablist">
-      <button class="tab" id="tab-learn" role="tab" type="button">Learn</button>
-      <button class="tab" id="tab-history" role="tab" type="button">History</button>
-    </div>
-    <button class="btn" id="btn-close" type="button">Close</button>
-  </div>
-  <section id="panel-learn" role="tabpanel" aria-labelledby="tab-learn"></section>
-  <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden></section>
-</aside>
 
 <div class="overlay" id="overlay" hidden>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>

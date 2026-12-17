@@ -110,7 +110,6 @@ function renderControls() {
   $('btn-restart').disabled = !live;
   $('btn-solve').disabled = !live || (game.won && !ui.solving);
   $('btn-solve').innerHTML = ui.solving ? `${ico('stop')}Stop` : `${ico('wand')}Auto Solve`;
-  $('btn-learn').disabled = ui.over;
   const practice = ui.started && ui.total !== 20 * 60;
   $('practice').hidden = !practice;
   $('practice').textContent = practice ? `Practice mode: ${ui.total / 60}-minute timer` : '';
@@ -305,7 +304,6 @@ function timeUp() {
   ui.over = true;
   stopSolve();
   learn.lock();
-  closeDrawer();
   ui.selected = null;
   ui.alert = null;
   hush();
@@ -335,7 +333,7 @@ function playAgain() {
   $('btn-start').focus();
 }
 
-/* ---------------- popups and drawer ---------------- */
+/* ---------------- popups and the Learn / History panel ---------------- */
 function openModal(html, kind = '') {
   $('modal').className = `modal ${kind}`;
   $('modal').innerHTML = html;
@@ -361,17 +359,11 @@ function showWin() {
     </div>`);
 }
 
-function openDrawer(tab = 'learn') {
+// The Learn / History panel is always on screen (Decision 12); this only switches the tab and brings it into view.
+function showTab(tab) {
   setTab(tab);
-  $('drawer').classList.add('open');
-  $('drawer').inert = false;
-  $('btn-learn').setAttribute('aria-expanded', 'true');
-  $(`tab-${tab}`).focus();
-}
-function closeDrawer() {
-  $('drawer').classList.remove('open');
-  $('drawer').inert = true;
-  $('btn-learn').setAttribute('aria-expanded', 'false');
+  $(`tab-${tab}`).focus({ preventScroll: true });
+  $('side').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function setTab(tab) {
   for (const t of ['learn', 'history']) {
@@ -384,15 +376,13 @@ function setTab(tab) {
 $('btn-hint').innerHTML = `${ico('bulb')}Hint`;
 $('btn-undo').innerHTML = `${ico('undo')}Undo`;
 $('btn-restart').innerHTML = `${ico('restart')}Restart`;
-$('btn-learn').innerHTML = `${ico('book')}Learn`;
 
 $('btn-start').addEventListener('click', start);
 $('btn-hint').addEventListener('click', hint);
 $('btn-undo').addEventListener('click', undo);
 $('btn-restart').addEventListener('click', () => newPuzzle(game.disks, 'Puzzle restarted. The clock keeps running.'));
 $('btn-solve').addEventListener('click', () => (ui.solving ? stopSolve() : startSolve()));
-$('btn-learn').addEventListener('click', () => ($('drawer').classList.contains('open') ? closeDrawer() : openDrawer('learn')));
-$('btn-close').addEventListener('click', closeDrawer);
+setTab('learn'); // the panel starts on Learn
 $('tab-learn').addEventListener('click', () => setTab('learn'));
 $('tab-history').addEventListener('click', () => setTab('history'));
 
@@ -406,7 +396,7 @@ document.addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]');
   if (!act) return;
   const a = act.dataset.act;
-  if (a === 'history') openDrawer('history');
+  if (a === 'history') showTab('history');
   if (a === 'restart') newPuzzle(game.disks);
   if (a === 'close') closeModal();
   if (a === 'again') playAgain();
@@ -415,7 +405,6 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!$('overlay').hidden && !ui.over) closeModal();
-    else if ($('drawer').classList.contains('open')) closeDrawer();
     return;
   }
   const typing = e.target instanceof Element && e.target.closest('input, textarea, select');

@@ -95,12 +95,12 @@ h1, h2, h3, .chip b, .time, .g, .lvl b, .peglabel b, .pt, .disk, .tab, .btn { fo
 .log span { border-radius: 0; background: var(--card); border: 1px solid var(--ink); }
 .log button { color: var(--ink); }
 
-/* learn / history drawer */
-.drawer { background: var(--card); border-left: 2px solid var(--ink); box-shadow: -8px 0 0 var(--shadow); }
-.drawer-head { background: var(--card); }
+/* learn / history panel */
+.side { background: var(--card); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); }
+.side-head { background: var(--card); }
 .tab { border-radius: 0; background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
 .tab[aria-selected="true"] { background: var(--hl); border-color: var(--ink); color: var(--on-hl); }
-.drawer h2 { color: var(--ink); }
+.side h2 { color: var(--ink); }
 .note { border-radius: 0; border-left-color: var(--ink); background: var(--card-2); }
 .mini { border-radius: 0; background: var(--card-2); }
 .steps li { border-radius: 0; }
@@ -123,9 +123,11 @@ h1, h2, h3, .chip b, .time, .g, .lvl b, .peglabel b, .pt, .disk, .tab, .btn { fo
 .stars { color: #E0A100; }
 .stars .off { color: var(--grid); }
 
-/* laptop: the buttons become a column on the right of the board */
+/* laptop: three columns: buttons | board | Learn panel (Decision 12) */
 @media (min-width: 900px) and (min-height: 560px) {
-  .app { display: grid; grid-template-columns: 1fr 210px; grid-template-rows: auto 1fr auto; grid-template-areas: "hud hud" "arena controls" "log log"; }
+  .app { display: grid; max-width: 1680px; grid-template-columns: 200px minmax(0, 1fr) clamp(340px, 28vw, 420px); grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "hud hud hud" "controls arena side" "log log side"; }
+  .side { grid-area: side; min-height: 0; }
   .hud { grid-area: hud; }
   .arena { grid-area: arena; min-height: 0; }
   .controls { grid-area: controls; flex-direction: column; align-items: stretch; justify-content: flex-start; }

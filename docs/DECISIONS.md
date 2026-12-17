@@ -47,3 +47,6 @@ Replaces Decision 4. The game starts light (white board, dark text, same disk co
 ## 11. Notebook look: graph paper, ink lines, IBM Plex fonts (2026-12-17)
 Replaces the look parts of Decisions 6 and 9 (night sky, 3D buttons, Fredoka + Nunito). The old look was too close to other students' games. Picked A from prototype `prototype/look` (A notebook, B wooden toy, C Swiss poster) because it fits a data structures course: the stack arrays look like code, and dark ink on paper is clear on a projector. Buttons sit in a column right of the board on PC. Light stays the default; the dark button now gives a navy "blueprint" version of the same look. Disk colours (brief) and numbers on disks are unchanged.
 
+## 12. Learn panel always on screen, no Learn button; buttons on the left (2026-12-17)
+The lecturer might never press "Learn", and learning mode is part of the marks. So the Learn / History panel is always visible: on a laptop the page is three columns (buttons | board | Learn), on a phone the panel sits under the game. The Learn and Close buttons are gone; the History tab and the "All N moves" link still work. Picked option A from prototype `prototype/learn-open` (A docked right, B drawer that opens by itself, C Learn in the left sidebar); B was dropped because it covered the board. The timer still never pauses.
+
