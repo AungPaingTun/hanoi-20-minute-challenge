@@ -1,6 +1,8 @@
 # TODO
 
 ## Now
+- New notebook look: say yes to merge branch `look-notebook` into main (this makes it live).
+- Report: the 4 live-site screenshots show the old look; retake them after the new look is live.
 - Report: fill in Student ID, course code, lecturer, date on the cover page; read it all and change anything that is not in my words.
 - Report: check the Time's up summary by hand (TC-03), then mark TC-03 "Unit + Manual".
 - Report: ask whether tables count toward the 1,500-2,500 words (2,939 with tables).

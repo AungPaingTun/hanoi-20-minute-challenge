@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17
+- New look (Decision 11): notebook style in `css/notebook.css` (light = graph paper, dark = blueprint), IBM Plex Mono + Sans fonts, old light-theme block removed from `style.css`. Prototype of 3 looks kept on branch `prototype/look`.
+- Checked in Chrome: start box, playing, hint, Learn panel, Solved popup, dark mode, red low-time clock, 390 px phone. 25 tests pass.
+- Failed try: the first check showed old colours because Chrome kept the old style.css in its cache; a forced reload fixed it. Phone score boxes stacked one per row with the wider font, so they are smaller on phones now.
+
 ## 2026-12-16
 - Report drafted (with Claude) in the Google Doc "DSA Report - Tower of Hanoi 20-Minute Challenge" and in `report/` (report.html, report.pdf, figures). 5 sections per the brief, 6 figures (architecture + n=3 call tree made with /figure-studio; 4 live-site screenshots), 20-row test table. Body text 2,245 words (2,939 if tables count). 25 tests pass.
 - Checked by hand on the live site for the report: illegal move blocked and not counted; Learn Next and Autoplay while the clock keeps running (TC-05, TC-16); 390 px phone layout fits.

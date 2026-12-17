@@ -43,3 +43,7 @@ Replaces Decision 4. The game starts light (white board, dark text, same disk co
 - The minimum chip says "Minimum (2ⁿ−1)".
 - Bigger text on PC for projectors (chips, clock label, stack arrays, stack-operation line, move log); phones keep the smaller stack arrays so 5 disks fit.
 - The Learn/History top bar stays visible while the panel scrolls.
+
+## 11. Notebook look: graph paper, ink lines, IBM Plex fonts (2026-12-17)
+Replaces the look parts of Decisions 6 and 9 (night sky, 3D buttons, Fredoka + Nunito). The old look was too close to other students' games. Picked A from prototype `prototype/look` (A notebook, B wooden toy, C Swiss poster) because it fits a data structures course: the stack arrays look like code, and dark ink on paper is clear on a projector. Buttons sit in a column right of the board on PC. Light stays the default; the dark button now gives a navy "blueprint" version of the same look. Disk colours (brief) and numbers on disks are unchanged.
+

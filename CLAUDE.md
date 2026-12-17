@@ -9,14 +9,14 @@ Read the brief with `/mobilebasic` at the end of the URL; the normal Docs view h
 - Hosted on GitHub Pages (static files only), from `main`, folder `/`.
 - Live: https://aungpaingtun.github.io/hanoi-20-minute-challenge/
 - Repo: https://github.com/AungPaingTun/hanoi-20-minute-challenge (public)
-- Fonts: Fredoka (headings) + Nunito (body) from Google Fonts. Dark "game" theme (layout D).
+- Look: "notebook" (Decision 11) in `css/notebook.css` on top of `css/style.css`. Fonts: IBM Plex Mono + IBM Plex Sans. Light graph paper by default, dark "blueprint" on the moon button.
 - Code: `src/stack.js`, `solver.js`, `game.js`, `timer.js` = rules (tested); `ui.js`, `learn.js` = screen.
 
 ## Commands
 - Run: `python3 -m http.server 8000`, then http://localhost:8000 (modules don't load from file://).
 - Deploy: push to `main`; GitHub Pages rebuilds in about a minute.
 - Tests: `node --test tests/` (built-in Node test runner, no install).
-- Prototype: open `prototype/layout-prototype.html` (only on the `prototype/layout` branch).
+- Prototypes: `prototype/layout` (layouts), `prototype/fixes` (themes), `prototype/look` (3 looks; open `prototype/looks-compare.html` there).
 
 ## Marks
 App 50 · Video 25 (strictly 8–10 min) · PDF report 25 (1,500–2,500 words).

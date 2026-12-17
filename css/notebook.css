@@ -1,0 +1,142 @@
+/* Notebook look (Decision 11): graph paper, ink lines, IBM Plex Mono + Sans, square boxes with offset shadows.
+   Loaded after style.css and overrides its look. Light = notebook paper (default, best on projectors);
+   dark = blueprint (navy paper, light ink). Only the colour variables change between the two. */
+
+:root { /* dark: blueprint */
+  --ink: #E8F0FF; --paper: #13284A; --grid: rgba(232,240,255,.08); --card: #1A3360; --card-2: #22406F;
+  --shadow: #07142A; --hl: #FFD45C; --on-hl: #1B2A4A; --muted: #A9BBDA; --code-bg: #0B1B36; --code: #CFE0FF;
+  --sel-bg: rgba(255,212,92,.16); --hint-bg: rgba(52,211,153,.12);
+  --text: var(--ink); --soft: var(--muted); --gold-1: var(--hl); --mint-text: #A7F3D0;
+  --d1: #16A34A; --d2: #7C3AED; --d3: #DC2626; --d4: #D97706; --d5: #0284C7;
+}
+html.light { /* light: notebook paper */
+  --ink: #1B2A4A; --paper: #FBFAF5; --grid: #D3DEEE; --card: #FFFFFF; --card-2: #EEF2F8;
+  --shadow: #1B2A4A; --hl: #FFE58A; --on-hl: #1B2A4A; --muted: #4A5878; --code-bg: #1B2A4A; --code: #E8F0FF;
+  --sel-bg: rgba(255,229,138,.45); --hint-bg: rgba(22,163,74,.10);
+  --mint-text: #065F46;
+}
+
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif; color: var(--ink);
+  background: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+body::before { display: none; }
+h1, h2, h3, .chip b, .time, .g, .lvl b, .peglabel b, .pt, .disk, .tab, .btn { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+:focus-visible { outline-color: var(--hl); }
+
+/* header */
+.logo span { font-size: clamp(24px, 3vw, 38px); background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); letter-spacing: -1px; }
+.logo span::before { content: "// "; color: var(--muted); }
+.logo small { font: 500 clamp(12px, 1.3vw, 16px) "IBM Plex Mono", monospace; color: var(--muted); letter-spacing: 0; text-transform: none; }
+.chip { border-radius: 0; background: var(--card); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+.chip small { color: var(--muted); }
+
+/* clock: boxed digital readout; the bar under it drains as time runs out */
+.clock {
+  --ring: var(--d1); width: auto; aspect-ratio: auto; border-radius: 0; padding: 6px 18px 14px;
+  background: linear-gradient(90deg, var(--ring) calc(var(--p) * 100%), transparent 0) bottom / 100% 8px no-repeat, var(--card);
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--shadow);
+}
+.clock.warn { --ring: #E0A100; box-shadow: 4px 4px 0 var(--shadow); }
+.clock.danger { --ring: #DC2626; box-shadow: 4px 4px 0 #DC2626; animation: none; }
+.clock.danger .time { color: #DC2626; animation: pulse 1s infinite; }
+.face { width: auto; aspect-ratio: auto; background: none; border-radius: 0; }
+.time { font-size: clamp(34px, 5vh, 52px); font-weight: 600; }
+.face small { color: var(--muted); }
+
+.lvl { border-radius: 0; background: var(--card); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+.lvl[aria-pressed="true"] { background: var(--hl); color: var(--on-hl); box-shadow: 3px 3px 0 var(--shadow); }
+.lvl .got { color: #B45309; filter: none; }
+.themebtn { border-radius: 0; background: var(--card); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+
+/* board */
+.arena { border-radius: 0; background: var(--card); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); }
+.peg { border-radius: 0; }
+.peg:not(:disabled):hover { background: var(--card-2); border-color: var(--grid); }
+.peg.sel { background: var(--sel-bg); border-color: var(--ink); border-style: dashed; }
+.peg.hint { background: var(--hint-bg); border-color: var(--d1); }
+.rod { width: 4px; border-radius: 0; background: var(--ink); }
+.base { height: 6px; border-radius: 0; background: var(--ink); box-shadow: none; }
+.disk { border-radius: 4px; border: 2px solid var(--shadow); box-shadow: none; background-image: none; }
+.disk.lift { box-shadow: 0 0 0 4px var(--hl); }
+.peglabel b { color: var(--ink); }
+.peglabel span { color: var(--muted); }
+.arr, .lastop { border-radius: 0; background: var(--code-bg); color: var(--code); }
+
+/* start box */
+.ready { border-radius: 0; background: color-mix(in srgb, var(--paper) 70%, transparent); backdrop-filter: none; }
+.readybox { border-radius: 0; background: var(--card); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--shadow); }
+.readybox h2 { color: var(--ink); }
+.readybox p { color: var(--muted); }
+.picker > span { font-family: "IBM Plex Mono", monospace; color: var(--muted); }
+.pt { border-radius: 0; background: var(--card); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+.pt small { font-family: "IBM Plex Sans", sans-serif; color: var(--muted); }
+.pt:hover { border-color: var(--ink); }
+.pt[aria-pressed="true"] { background: var(--hl); border-color: var(--ink); color: var(--on-hl); }
+.pt[aria-pressed="true"] small { color: var(--on-hl); }
+
+/* buttons */
+.g, .btn {
+  border-radius: 0; color: var(--ink); background: var(--card); border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow); font-weight: 600;
+}
+.g:not(:disabled):active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+.g.go { background: var(--d1); color: #fff; box-shadow: 4px 4px 0 var(--shadow); }
+.g.yel { background: var(--hl); color: var(--on-hl); box-shadow: 4px 4px 0 var(--shadow); }
+.g.pur, .g.blu { background: var(--card); color: var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
+.btn:not(:disabled):hover { border-color: var(--ink); background: var(--card-2); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.practice { font-family: "IBM Plex Mono", monospace; color: var(--muted); }
+
+/* move log */
+.log { color: var(--ink); }
+.log span { border-radius: 0; background: var(--card); border: 1px solid var(--ink); }
+.log button { color: var(--ink); }
+
+/* learn / history drawer */
+.drawer { background: var(--card); border-left: 2px solid var(--ink); box-shadow: -8px 0 0 var(--shadow); }
+.drawer-head { background: var(--card); }
+.tab { border-radius: 0; background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.tab[aria-selected="true"] { background: var(--hl); border-color: var(--ink); color: var(--on-hl); }
+.drawer h2 { color: var(--ink); }
+.note { border-radius: 0; border-left-color: var(--ink); background: var(--card-2); }
+.mini { border-radius: 0; background: var(--card-2); }
+.steps li { border-radius: 0; }
+.steps li.now { background: var(--hl); color: var(--on-hl); }
+.steps li.done, .hist li.auto { color: var(--muted); }
+.op { color: var(--ink); }
+.tree { border-radius: 0; background: var(--code-bg); color: var(--code); }
+.tree .now { background: var(--hl); color: var(--on-hl); border-radius: 0; }
+.formula { color: var(--ink); }
+.hist li { border-bottom-color: var(--grid); }
+.empty { color: var(--muted); }
+
+/* messages and popups */
+.msg { border-radius: 0; border: 2px solid currentColor; box-shadow: 4px 4px 0 var(--shadow); }
+.overlay { background: color-mix(in srgb, var(--paper) 80%, transparent); }
+.modal { border-radius: 0; background: var(--card); color: var(--ink); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--shadow); }
+.modal td { border-bottom-color: var(--grid); }
+.modal .btn { color: var(--ink); }
+.modal .btn.primary { color: var(--paper); }
+.stars { color: #E0A100; }
+.stars .off { color: var(--grid); }
+
+/* laptop: the buttons become a column on the right of the board */
+@media (min-width: 900px) and (min-height: 560px) {
+  .app { display: grid; grid-template-columns: 1fr 210px; grid-template-rows: auto 1fr auto; grid-template-areas: "hud hud" "arena controls" "log log"; }
+  .hud { grid-area: hud; }
+  .arena { grid-area: arena; min-height: 0; }
+  .controls { grid-area: controls; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  .pad { flex-direction: column; gap: 14px; width: 100%; }
+  .pad .g { justify-content: flex-start; }
+  .log { grid-area: log; }
+}
+
+/* phones: smaller score boxes so the wider mono font still fits two per row */
+@media (max-width: 700px) {
+  .chip { padding: 2px 8px; }
+  .chip small { font-size: 12px; }
+  .chip b { font-size: 18px; }
+}
