@@ -11,3 +11,4 @@
 - Claude writes the code (Decision 8). I must study `stack.js` and `solver.js` before the video. **Why:** I explain them in the code walkthrough (10 marks).
 - Click-to-select only, no drag-and-drop. **Why:** the brief allows either; click works the same on phone and laptop.
 - Numbers on disks too, not colour alone. **Why:** colour-blind students and washed-out projectors.
+- Design and test for my laptop screen only (the one I record on); no more phone work. The phone layout stays as it is. **Why:** the lecturer only watches the video (2026-12-17).
