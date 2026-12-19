@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19
+- Video done: 5 parts recorded in Zoom, joined to 8:57 with ffmpeg, repeated sentences cut (found by turning the speech into text). Uploaded to Google Drive.
+- Failed try: the first joined file played black in QuickTime; one clean re-encode fixed it. The first edit also kept 4 repeated sentences, because only pictures and sound levels were checked, not the words.
+- Report: 4 screenshots (Fig 2, 3, 4, 6) replaced with the new look, 2 captions fixed, cover filled, exported to PDF.
+- Fix: the Learn "Pause" button was white text on a light background while the mouse was over it. Primary buttons now keep the dark fill on hover. Checked in Chrome. 25 tests pass.
+
 ## 2026-12-17
 - Merged `learn-always-open` into main: Learn always on screen, title without "//", and the 10 UI fixes are live.
 - UI review fixes (10): demo look for the Learn board, dark focus outline, message strip above the board, plain Hint button, grey dashed locked buttons + "Press Start Challenge" note, level change says the puzzle was reset, Learn step buttons on one row, pegs sized to the disk count + move log under the buttons, plain help tip, bigger small labels. Checked before/after in Chrome (light, dark, 360 px phone, no sideways scroll, no console errors). 25 tests pass.

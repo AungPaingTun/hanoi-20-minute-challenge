@@ -87,6 +87,8 @@ h1, h2, h3, .chip b, .time, .g, .lvl b, .peglabel b, .pt, .disk, .tab, .btn { fo
 .g.pur, .g.blu { background: var(--card); color: var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
 .btn:not(:disabled):hover { border-color: var(--ink); background: var(--card-2); }
 .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+/* keep the dark fill on hover, or the light text (e.g. "Pause") disappears */
+.btn.primary:not(:disabled):hover { background: var(--ink); opacity: 0.85; }
 .practice { font-family: "IBM Plex Mono", monospace; color: var(--muted); }
 
 /* move log */
